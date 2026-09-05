@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FUDSERVE Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+
+  <!-- =========================
+       TOP BAR
+  ========================= -->
+
+  <div class="topbar">
+
+    <!-- THREE LINES -->
+    <button class="menuBtn" onclick="toggleMenu()">☰</button>
+
+    <h2>
+      FUD<span style="color:#f5a623;">SERVE</span>
+    </h2>
+
+    <button onclick="logout()">Logout</button>
+
+  </div>
+
+
+  <!-- =========================
+       SIDE MENU
+  ========================= -->
+
+  <div id="sideMenu" class="sideMenu">
+
+    <h3 id="menuTitle"></h3>
+
+
+    <!-- =========================
+         PROVIDER MENU
+    ========================= -->
+
+    <div id="providerMenu" style="display:none;">
+
+      <a href="#" onclick="showSection('providerFormBox'); return false;">
+        Add Services
+      </a>
+
+      <a href="#" onclick="showSection('studentServiceBox'); return false;">
+        Available Services
+      </a>
+
+      <a href="#" onclick="showSection('providerBookingBox'); return false;">
+        Booking Requests
+      </a>
+
+      <a href="#" onclick="showSection('providerHistoryBox'); return false;">
+        Booking History
+      </a>
+
+    </div>
+
+
+    <!-- =========================
+         STUDENT MENU
+    ========================= -->
+
+    <div id="studentMenu" style="display:none;">
+
+      <a href="#" onclick="showSection('studentServiceBox'); return false;">
+        Available Services
+      </a>
+
+      <a href="#" onclick="showSection('studentHistoryBox'); return false;">
+        Booking History
+      </a>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       MAIN DASHBOARD
+  ========================= -->
+
+  <div class="dashboard">
+
+    <h2 id="welcomeText"></h2>
+
+
+    <!-- =========================
+         SUMMARY
+         ONLY THESE SHOW AT LOGIN
+    ========================= -->
+
+    <div class="grid">
+
+      <!-- TOTAL BOOKINGS -->
+
+      <div class="box">
+
+        <h3>Total Bookings</h3>
+
+        <p id="bookingCount">—</p>
+
+      </div>
+
+
+      <!-- ACCOUNT TYPE -->
+
+      <div class="box">
+
+        <h3>Account Type</h3>
+
+        <p id="userRole"></p>
+
+      </div>
+
+    </div>
+
+
+    <!-- =========================
+         PROVIDER ONLY:
+         ADD SERVICE
+    ========================= -->
+
+    <div id="providerFormBox"
+         class="box"
+         style="display:none;">
+
+      <h2>Add Your Service</h2>
+
+      <input
+        type="text"
+        id="serviceTitle"
+        placeholder="Service Name  e.g. Laundry"
+      >
+
+      <input
+        type="text"
+        id="serviceCategory"
+        placeholder="Category  e.g. Cleaning"
+      >
+
+      <textarea
+        id="serviceDescription"
+        placeholder="Describe your service"
+      ></textarea>
+
+      <input
+        type="text"
+        id="location"
+        placeholder="Location  e.g. FUD Block B"
+      >
+
+      <input
+        type="text"
+        id="servicePrice"
+        placeholder="Price Range  e.g. ₦500 – ₦2000"
+      >
+
+      <input
+        type="text"
+        id="phoneNumber"
+        placeholder="Contact Phone Number"
+      >
+
+      <button onclick="addProviderService()">
+        Add Service
+      </button>
+
+    </div>
+
+
+    <!-- =========================
+         AVAILABLE SERVICES
+         HIDDEN UNTIL MENU CLICK
+    ========================= -->
+
+    <div id="studentServiceBox"
+         style="display:none;">
+
+      <h2>Available Services</h2>
+
+      <div class="grid" id="providerList"></div>
+
+    </div>
+
+
+    <!-- =========================
+         STUDENT:
+         BOOKING HISTORY
+    ========================= -->
+
+    <div id="studentHistoryBox"
+         style="display:none;">
+
+      <h2>My Booking History</h2>
+
+      <div class="grid" id="studentBookings"></div>
+
+    </div>
+
+
+    <!-- =========================
+         PROVIDER:
+         BOOKING REQUESTS
+    ========================= -->
+
+    <div id="providerBookingBox"
+         style="display:none;">
+
+      <h2>Booking Requests</h2>
+
+      <div class="grid" id="providerBookings"></div>
+
+    </div>
+
+
+    <!-- =========================
+         PROVIDER:
+         BOOKING HISTORY
+    ========================= -->
+
+    <div id="providerHistoryBox"
+         style="display:none;">
+
+      <h2>Booking History</h2>
+
+      <div class="grid" id="providerHistory"></div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       YOUR EXISTING JAVASCRIPT
+  ========================= -->
+
+  <script src="script.js"></script>
+
+
+  <!-- =========================
+       DASHBOARD MENU JAVASCRIPT
+  ========================= -->
+
+  <script>
+
+    /*
+     * OPEN / CLOSE MENU
+     */
+
+    function toggleMenu() {
+
+      const menu = document.getElementById("sideMenu");
+
+      menu.classList.toggle("open");
+
+    }
+
+
+    /*
+     * SHOW ONLY THE SECTION
+     * THAT WAS CLICKED
+     */
+
+    function showSection(sectionId) {
+
+      const sections = [
+
+        "providerFormBox",
+
+        "studentServiceBox",
+
+        "studentHistoryBox",
+
+        "providerBookingBox",
+
+        "providerHistoryBox"
+
+      ];
+
+
+      /*
+       * Hide everything first
+       */
+
+      sections.forEach(function(id) {
+
+        const section = document.getElementById(id);
+
+        if (section) {
+
+          section.style.display = "none";
+
+        }
+
+      });
+
+
+      /*
+       * Show selected section
+       */
+
+      const selected = document.getElementById(sectionId);
+
+      if (selected) {
+
+        selected.style.display = "block";
+
+      }
+
+
+      /*
+       * Close menu
+       */
+
+      document
+        .getElementById("sideMenu")
+        .classList.remove("open");
+
+    }
+
+
+    /*
+     * SET MENU BASED ON ACCOUNT TYPE
+     */
+
+    function setupDashboardMenu() {
+
+      const roleElement =
+        document.getElementById("userRole");
+
+      if (!roleElement) return;
+
+
+      const role =
+        roleElement.textContent
+        .trim()
+        .toLowerCase();
+
+
+      /*
+       * STUDENT
+       */
+
+      if (role === "student") {
+
+        document.getElementById("studentMenu")
+          .style.display = "block";
+
+        document.getElementById("providerMenu")
+          .style.display = "none";
+
+        document.getElementById("menuTitle")
+          .textContent = "Student Menu";
+
+      }
+
+
+      /*
+       * PROVIDER
+       */
+
+      else if (role === "provider") {
+
+        document.getElementById("providerMenu")
+          .style.display = "block";
+
+        document.getElementById("studentMenu")
+          .style.display = "none";
+
+        document.getElementById("menuTitle")
+          .textContent = "Provider Menu";
+
+      }
+
+    }
+
+
+    /*
+     * CHECK USER ROLE AFTER
+     * script.js LOADS USER INFORMATION
+     */
+
+    setTimeout(function() {
+
+      setupDashboardMenu();
+
+    }, 500);
+
+  </script>
+</body>
+</html>

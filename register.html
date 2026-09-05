@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Register — FUDSERVE</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .toast {
+      display: none;
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 13px 28px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 9999;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.15);
+    }
+    .toast-ok    { background: #d1fae5; color: #065f46; }
+    .toast-error { background: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+<body class="form-page">
+
+<div id="toast" class="toast"></div>
+
+<div class="form-container">
+
+  <div class="form-brand">
+    <div class="form-brand-logo">FUD<span>SERVE</span></div>
+  </div>
+
+  <h2>Create Account</h2>
+  <p class="form-subtitle">Join the FUD campus service network</p>
+
+  <form id="registerForm">
+    <div class="form-row">
+      <input type="text"  id="fullName"     placeholder="Full Name"            required>
+      <input type="email" id="email"        placeholder="Email Address"        required>
+    </div>
+    <div class="form-row">
+      <input type="text"  id="phoneNumber"  placeholder="Phone Number"         required>
+      <input type="text"  id="universityId" placeholder="Matric / Staff ID"    required>
+    </div>
+
+    <select id="role" required>
+      <option value="">Select Role</option>
+      <option value="student">Student</option>
+      <option value="provider">Service Provider</option>
+    </select>
+
+    <input type="password" id="password" placeholder="Password" required>
+
+    <button type="submit">Create Account</button>
+  </form>
+
+  <p>
+    Already have an account?
+    <a href="login.html">Login</a>
+  </p>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
